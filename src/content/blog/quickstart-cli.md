@@ -31,7 +31,7 @@ cd svgforge-test
 **2.** Install the svgforge CLI
 
 ```bash
-npm install --global @svgforge/svgforge-cli
+npm install --global @svgforge/svgforge
 ```
 
 You should see output similar to this:
@@ -56,7 +56,7 @@ If you see the list of commands, the CLI is installed correctly.
 **2.** Run the following command in the terminal:
 
 ```bash
-svgforge --symbol --symbol-render-css --symbol-example --dest=out *.svg
+svgforge --symbol --symbol-render-css --symbol-example --shape-id-generator="icon-%s" --dest=out *.svg
 ```
 
 This command:
@@ -64,10 +64,11 @@ This command:
 - `--symbol` — selects the `symbol` mode
 - `--symbol-render-css` — creates a CSS file
 - `--symbol-example` — creates an HTML page with an example
+- `--shape-id-generator="icon-%s"` — sets the ID of each icon using the specified template
 - `--dest=out` — sets the main output directory
 - `*.svg` — takes all SVG files from the current folder
 
-To adapt the command to your project, you only need to change two parameters:
+To adapt the command to your project, you only need to change the following parameters:
 
 - `--dest=out`
 
@@ -79,6 +80,12 @@ To adapt the command to your project, you only need to change two parameters:
 
   `<OUTPUT_DIRECTORY>` is the directory you set in `--dest`. The generated files for the symbol mode are placed in the symbol subdirectory.
 
+- `--shape-id-generator="icon-%s"`.
+
+  This parameter sets the ID of each icon. The `icon-` part is a fixed prefix, and `%s` is a placeholder that gets replaced with the icon name. For example, `home.svg` gets the ID `icon-home`.
+
+  If you want to use a different prefix, replace `icon` in `"icon-%s"` with your preferred prefix. For example, `"my-icons-%s"` generates the ID `my-icons-home` for `home.svg`.
+
 - `*.svg`.
 
   If you want to work with icons in an existing project, replace `*.svg` with a glob pattern that matches the location of your own icons.
@@ -86,7 +93,7 @@ To adapt the command to your project, you only need to change two parameters:
   For example, `src/assets/icons/**/*.svg` matches SVG files in the src/assets/icons directory and all its subdirectories.
 
   ```bash
-  svgforge --symbol --symbol-render-css --symbol-example --dest=<OUTPUT_DIRECTORY> 'src/assets/icons/**/*.svg'
+  svgforge --symbol --symbol-render-css --symbol-example --shape-id-generator="icon-%s" --dest=<OUTPUT_DIRECTORY> 'src/assets/icons/**/*.svg'
   ```
 
 If the output folder contains the generated files, everything is working — you've just built your first sprite. If you specified a directory other than out in --dest, look for the generated files there.
@@ -127,20 +134,18 @@ Now the icons from the sprite can be used on any HTML page via `<use>`.
 
 ```html
 <svg width="32" height="32">
-  <use href="svg/sprite.symbol.svg#home"></use>
+  <use href="svg/sprite.symbol.svg#icon-home"></use>
 </svg>
 ```
 
-`#home` is the icon's identifier in the symbol sprite. By default, it matches the original SVG file name without the extension: `home.svg` → `home`.
-
-Replace `home` with the ID of the icon you want to use.
+`#icon-home` is the icon's identifier in the symbol sprite. Replace `icon-home` with the ID of the icon you want to use.
 
 **To find your icon's identifier:**
 
 - Open the preview page: `http://localhost:3000/sprite.symbol.html`
 - Find the icon you need.
 - Click the **Copy ID** button next to it — the identifier will be copied to your clipboard.
-- Paste it in place of `home` in `<use href="svg/sprite.symbol.svg#...">`.
+- Paste it in place of `icon-home` in `<use href="svg/sprite.symbol.svg#...">`.
 
 **3.** If the local server is not running, restart it. Then open the `test-use.html` page in your browser. It will be available at a URL like:
 
@@ -153,5 +158,5 @@ The browser should display the icon whose identifier you specified in `<use>`.
 ## Learn more
 
 - [SVG sprite modes](https://github.com/svgforge/svgforge#output-modes)
-- [Command-line reference](https://github.com/svgforge/svgforge-cli/blob/main/docs/command-line.md)
+- [Shape IDs](https://github.com/svgforge/svgforge/blob/main/docs/configuration.md#shape-ids)
 - [Configuration reference](https://github.com/svgforge/svgforge/blob/main/docs/configuration.md)

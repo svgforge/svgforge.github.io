@@ -51,6 +51,11 @@ import SVGSpriter from "@svgforge/svgforge";
 
 const config = {
 	dest: "out-lib",
+	shape: {
+		id: {
+			generator: "icon-%s",
+		},
+	},
 	mode: {
 		symbol: {
 			example: true,
@@ -84,6 +89,12 @@ This script uses svgforge to combine SVG icons from your project into a single *
 
   `<OUTPUT_DIRECTORY>` is the directory you set in `dest`.
 
+- `shape.id.generator: "icon-%s"` sets the ID of each icon using the specified template.
+
+  The `icon-` part is a fixed prefix, and `%s` is a placeholder that gets replaced with the icon name. For example, `home.svg` gets the ID `icon-home`.
+
+  If you want to use a different prefix, replace `icon` in `"icon-%s"` with your preferred prefix. For example, `"my-icons-%s"` generates the ID `my-icons-home` for `home.svg`.
+
 - `fs.globSync("*.svg")` finds SVG files matching the specified glob pattern.
   Replace `*.svg` with the path to your icon directory. For example, `src/assets/icons/**/*.svg` matches SVG files in the `src/assets/icons` directory and all its subdirectories.
 
@@ -103,7 +114,7 @@ node icons.mjs
 
 Two files will appear in the `<OUTPUT_DIRECTORY>/symbol/` folder:
 
-- `sprite.symbol.svg` — the sprite itself
+- `svg/sprite.symbol.svg` — the sprite itself
 - `sprite.symbol.html` — a preview page (generated because of `example: true`)
 
 If you set `dest: "out-lib"`, the files will appear in the `out-lib/symbol/` folder.
@@ -115,6 +126,7 @@ If you set `dest: "out-lib"`, the files will appear in the `out-lib/symbol/` fol
 ```bash
 npx serve <OUTPUT_DIRECTORY>
 ```
+
 If you set `dest: "out-lib"`, run:
 
 ```bash
@@ -141,20 +153,18 @@ Name it `test-use.html`.
 
 ```html
 <svg width="32" height="32">
-  <use href="svg/sprite.symbol.svg#home"></use>
+  <use href="svg/sprite.symbol.svg#icon-home"></use>
 </svg>
 ```
 
-`#home` is the icon's identifier in the symbol sprite. By default, it matches the original SVG file name without the extension: `home.svg` → `home`.
-
-Replace `home` with the ID of the icon you want to use.
+`#icon-home` is the icon's identifier in the symbol sprite. Replace `icon-home` with the ID of the icon you want to use.
 
 **How to find your icon's identifier:**
 
 - Open the preview page: `http://localhost:3000/symbol/sprite.symbol.html`
 - Find the icon you need.
 - Click the **Copy ID** button next to it — the identifier will be copied to your clipboard.
-- Paste it in place of `home` in `<use href="svg/sprite.symbol.svg#...">`.
+- Paste it in place of `icon-home` in `<use href="svg/sprite.symbol.svg#...">`.
 
 Save the file.
 
