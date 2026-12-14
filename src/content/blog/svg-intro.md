@@ -3,6 +3,7 @@
 title: Why SVG? History, Basics, and SVG Fragments
 pubDate: 2026-02-18
 tags:
+
 - tips
 - svg
 

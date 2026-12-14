@@ -4,6 +4,7 @@ title: Welcome to the svgforge blog
 description: A quick introduction to this blog and what you can expect to find here.
 pubDate: 2026-01-15
 tags:
+
 - news
 - svgforge
 
