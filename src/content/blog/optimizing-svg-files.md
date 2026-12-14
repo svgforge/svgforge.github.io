@@ -4,6 +4,7 @@ title: Optimizing SVG files
 description: How to customize the built-in SVGO v4 optimization in svgforge-cli with the shape.transform config.
 pubDate: 2026-02-18
 tags:
+
 - tips
 - svg
 - svgo

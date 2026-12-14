@@ -4,6 +4,7 @@ title: defs vs symbol sprites
 description: When should you choose <defs> and when <symbol>? Both are inline <use> sprite techniques — this post explains the differences based on the SVG spec.
 pubDate: 2026-03-10
 tags:
+
 - tutorial
 - svg
 
