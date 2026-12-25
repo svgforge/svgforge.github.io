@@ -26,6 +26,7 @@ const { Content } = await render(post);
 const date = post.data.updatedDate ?? post.data.pubDate;
 const description = post.data.description || getExcerpt(post);
 const canonical = siteUrl(`/blog/posts/${post.id}/`);
+const ogImage = post.data.heroImage ? siteUrl(post.data.heroImage) : undefined;
 
 const jsonLd = [
 	{
@@ -54,7 +55,20 @@ const jsonLd = [
 ];
 ---
 
-<SiteLayout title={post.data.title} description={description}>
+<SiteLayout
+	title={post.data.title}
+	description={description}
+	seo={{
+		robots: "index, follow",
+		themeColor: "#0f172a",
+		ogImage: ogImage,
+		articlePublishedTime: post.data.pubDate.toISOString(),
+		articleModifiedTime: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+		articleAuthor: SITE_AUTHOR.url,
+		articleTag: post.data.tags,
+		articlePublisher: "https://github.com/SpotlightOn",
+	}}
+>
 	<JsonLd data={jsonLd} />
 	<h1>{post.data.title}</h1>
 	<div class="meta-line">

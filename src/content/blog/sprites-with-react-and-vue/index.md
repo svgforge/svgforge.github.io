@@ -3,6 +3,8 @@
 title: Using SVG Sprites with React and Vue.js
 description: Reference individual icons from one svgforge-ng sprite in React and Vue.js with one Icon component that renders the whole <svg> tag.
 pubDate: 2026-12-25
+updatedDate: 2026-12-25
+heroImage: ./og-sprite.svg
 tags:
 
 - tutorial
