@@ -1,14 +1,24 @@
 ---
 import Nav from "../components/Navigation.astro";
+import Seo from "../components/Seo.astro";
 
 interface Props {
 	title: string;
 	description?: string;
+	seo?: {
+		robots?: string;
+		themeColor?: string;
+		ogImage?: string;
+		articlePublishedTime?: string;
+		articleModifiedTime?: string;
+		articleAuthor?: string;
+		articleTag?: string[];
+		articlePublisher?: string;
+	};
 }
 
-const { title, description } = Astro.props;
+const { title, description, seo } = Astro.props;
 const pageTitle = title.startsWith("svgforge") ? title : `${title} — svgforge`;
-const siteUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <html lang="en">
@@ -17,19 +27,19 @@ const siteUrl = new URL(Astro.url.pathname, Astro.site);
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content={description} />
-		<title>{pageTitle}</title>
-		<link rel="canonical" href={siteUrl} />
-		<link rel="preload" href="/fonts/Cabin-VF.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/Cabin-Italic-VF.woff2" as="font" type="font/woff2" crossorigin />
-		<meta property="og:site_name" content="svgforge" />
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content={pageTitle} />
-		<meta property="og:description" content={description} />
-		<meta property="og:url" content={siteUrl} />
-		<meta name="twitter:card" content="summary" />
-		<meta name="twitter:title" content={pageTitle} />
-		<meta name="twitter:description" content={description} />
+		<Seo
+			title={pageTitle}
+			description={description}
+			robots={seo?.robots}
+			themeColor={seo?.themeColor}
+			ogType={seo?.articlePublishedTime ? "article" : "website"}
+			ogImage={seo?.ogImage}
+			articlePublishedTime={seo?.articlePublishedTime}
+			articleModifiedTime={seo?.articleModifiedTime}
+			articleAuthor={seo?.articleAuthor}
+			articleTag={seo?.articleTag}
+			articlePublisher={seo?.articlePublisher}
+		/>
 		<style is:global>
 			@font-face {
 				font-family: "Cabin";
