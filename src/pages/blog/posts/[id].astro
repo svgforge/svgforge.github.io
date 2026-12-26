@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { getCollection, render } from "astro:content";
 import JsonLd from "../../../components/JsonLd.astro";
@@ -26,7 +27,9 @@ const { Content } = await render(post);
 const date = post.data.updatedDate ?? post.data.pubDate;
 const description = post.data.description || getExcerpt(post);
 const canonical = siteUrl(`/blog/posts/${post.id}/`);
-const ogImage = post.data.heroImage ? siteUrl(post.data.heroImage) : undefined;
+const ogImage = post.data.heroImage
+	? siteUrl(post.data.heroImage.src)
+	: undefined;
 
 const jsonLd = [
 	{
@@ -79,6 +82,10 @@ const jsonLd = [
 			<span class="updated">· Updated</span>
 		)}
 	</div>
+
+	{post.data.heroImage && (
+		<Image class="hero-image" src={post.data.heroImage} alt="" />
+	)}
 
 	<div class="prose">
 		<Content />
