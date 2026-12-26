@@ -8,12 +8,21 @@ importers:
 
   .:
     dependencies:
+      '@astrojs/markdown-satteri':
+        specifier: ^0.5.1
+        version: 0.5.1
       '@astrojs/sitemap':
         specifier: ^3.7.8
         version: 3.7.8
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
+      satteri-autolink-headings:
+        specifier: ^0.3.1
+        version: 0.3.1(satteri@0.11.7)
+      satteri-slug:
+        specifier: ^0.3.1
+        version: 0.3.1(satteri@0.11.7)
       sharp:
         specifier: ^0.35.6
         version: 0.35.6(@types/node@26.6.12)
@@ -1570,6 +1579,18 @@ packages:
     resolution: {integrity: sha512-H0C5vEUKNnSf+RE2ZAx4VHMOX8taWVXwTaQTXVvluKxJyew/IBeyK+WzAIobk4CkV7RGkxb43SVnggpsk4O3MQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
+
+  satteri-autolink-headings@0.3.1:
+    resolution: {integrity: sha512-SfGI1GRP7+LBYC9jkofgOPxPXNDG9hlbeMC20Uh6/svLJaslrGDn/OrFS7w58MTvoNzWb3XRgeRGdUvmUdl3wg==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      satteri: ^0.11.5
+
+  satteri-slug@0.3.1:
+    resolution: {integrity: sha512-aacPACtvGDGtrBQuSjS8Ne+3l3jco4iDZg7pxgzGqpuZQ62EsZzQg5z3cvDH/ELd5siGZiEEY2HsaqBcS5h27g==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      satteri: ^0.11.5
 
   satteri@0.11.7:
     resolution: {integrity: sha512-xDOSxkc1ew3z3IovIjmsqJaVHRXTGYJkPvx0LL/U6o90km8kSU+pmrZVvnWd5creJeE0UnvMEienlkPuYQdJaA==}
@@ -3371,6 +3392,15 @@ snapshots:
       '@rolldown/binding-wasm32-wasi': 1.6.0
       '@rolldown/binding-win32-arm64-msvc': 1.6.0
       '@rolldown/binding-win32-x64-msvc': 1.6.0
+
+  satteri-autolink-headings@0.3.1(satteri@0.11.7):
+    dependencies:
+      satteri: 0.11.7
+
+  satteri-slug@0.3.1(satteri@0.11.7):
+    dependencies:
+      github-slugger: 2.0.0
+      satteri: 0.11.7
 
   satteri@0.11.7:
     dependencies:
